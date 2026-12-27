@@ -1,0 +1,161 @@
+SPA PROMO EDITOR - START HERE
+=============================
+
+This app makes short promo videos for your spa or salon.
+It works offline on Windows 10 or 11.
+
+
+READY-TO-RUN DOWNLOAD (NO SETUP NEEDED)
+-------------------------------------
+
+If you got the ready-to-run zip (SpaPromoEditor-Windows.zip):
+
+Step 1. Save the zip to your computer.
+Step 2. Right-click the zip and choose "Extract All".
+Step 3. Open the new folder.
+Step 4. Double-click SpaPromoEditor.exe.
+       The Spa Promo Editor window opens.
+       No Python, no setup, no downloads.
+
+You can also get this zip from the project page:
+  https://github.com/acsamsungmobile-droid/1000-AI-collection-tools/actions
+Open the latest "Build Spa Promo Editor for Windows" run.
+Download "SpaPromoEditor-Windows" under Artifacts.
+Unzip it and double-click SpaPromoEditor.exe.
+
+If Windows shows a blue "Windows protected your PC" screen:
+  Click "More info", then "Run anyway".
+  The app is not signed, so Windows warns once. It is safe.
+
+If you only have the source folder (with .bat files), use the SETUP section below.
+
+SETUP (DO THIS ONCE)
+--------------------
+
+Step 1. Install Python 3.12.
+        Go to https://www.python.org/downloads/windows/
+        Download Python 3.12 for Windows.
+        Start the installer.
+        Tick the box "Add python.exe to PATH".
+        Click "Install Now".
+        Close the installer.
+
+Step 2. Open this folder.
+        Double-click SETUP_WINDOWS.bat.
+        This downloads two free helpers.
+        One helper is the video player (PySide6).
+        One helper is the video engine (ffmpeg).
+        Wait until you see "Setup finished".
+        If a step fails, the window tells you what to do.
+
+Step 3. (Optional) Turn on auto captions.
+        Double-click SETUP_CAPTIONS.bat.
+        This adds speech-to-text. It is one extra step.
+        You can skip it now and do it later.
+        The first caption run needs internet to get the speech model.
+        After that, captions work offline.
+        You need no graphics card.
+
+
+START THE APP
+-------------
+
+Step 4. Double-click START_EDITOR.bat.
+        The Spa Promo Editor window opens.
+
+
+MAKE A SHORT TEST VIDEO
+-----------------------
+
+Step 5. Add your files.
+        Click "Import files..." on the left.
+        Pick one or two short videos or photos from your computer.
+
+Step 6. Add them to the timeline.
+        Click a file in the list.
+        Click "Add to timeline".
+        Repeat for one or two more files.
+
+Step 7. Add your song (optional).
+        Open the "Music" tab on the right.
+        Click "Add music file...".
+        Pick a song you have the right to use.
+
+Step 8. Make the edit.
+        Click a clip in the timeline.
+        On the right, change the shape, effects, sound or speed.
+        To cut a clip with the mouse, drag the orange end in the trim bar.
+        To get a ready style, click "Promo templates..." on the left.
+        Pick a template and click "Apply template".
+        You can also open the "AI edit" tab.
+        Click "Explain what I will do" first.
+        Then click "Apply AI edit".
+
+Step 9. Check the preview.
+        Click "Preview this edit" under the black preview box.
+        Wait a few seconds for the small draft video.
+        Click "Play / Pause" to watch it.
+        If the picture stays black, click "Open in player".
+
+Step 10. Save and export.
+         Click "File > Save project" if you want to keep the edit.
+         Open the "Export" tab on the right.
+         Pick "Vertical 9:16" for Reels, Shorts or TikTok.
+         Click "Export MP4".
+         Wait for the green bar to finish.
+         Click "Open folder" to find your video.
+
+
+OPTIONAL: A SMARTER SENTENCE READER
+-----------------------------------
+
+The app reads your sentences on your computer.
+You do not need an internet AI service.
+If a long sentence is not understood, you can connect a free AI service.
+
+Step 1. Open the "AI edit" tab on the right.
+Step 2. Scroll down and click "Custom API setup guide...".
+        The guide file opens. It has simple steps.
+Step 3. Or click "Set up a custom API...".
+        Click "Choose a service" and pick one.
+        The app fills the address and the model name.
+Step 4. Click "Test connection". Wait a few seconds.
+Step 5. If the message says "It is ready", click "Save".
+
+Ollama and LM Studio are free and work offline.
+They need no account and no key.
+OpenRouter and Groq are free online services.
+They need a free account and a key.
+Never share your key with anyone.
+The full steps are in CUSTOM_AI_SETUP.md.
+
+
+IF IT FAILS
+-----------
+
+If any step fails, take a photo of the error text.
+Send the error text to your helper.
+The error text tells us what went wrong.
+
+
+MAKE AN INSTALLER (ONLY IF A HELPER ASKS)
+-----------------------------------------
+
+Run build_windows.bat.
+It builds the program and the installer in one go.
+It checks the files and runs the self-test for you.
+The installer is installer\Output\SpaPromoEditor-Setup.exe.
+If Inno Setup is missing, the script tries to install it.
+If that fails, the window tells you what to do.
+
+
+THINGS TO REMEMBER
+------------------
+
+The app only uses files you import from your computer.
+Do not download other salons' videos from social media.
+Do not remove watermarks or logos from other people's videos.
+Only use music you have the right to use.
+The README.md file has more details.
+The RESEARCH_video_editor.md file explains how the app works.
+The CUSTOM_AI_SETUP.md file explains the optional AI service.
