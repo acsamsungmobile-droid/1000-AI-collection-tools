@@ -14,7 +14,7 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 
 from video_editor import APP_NAME, APP_VERSION
 from video_editor.main_window import MainWindow
-from video_editor.paths import app_root
+from video_editor.paths import app_root, resource_root
 
 STYLE = """
 QWidget { background-color: #0f1319; color: #e7ecf3; font-size: 13px; font-family: "Segoe UI", "DejaVu Sans", Arial; }
@@ -93,7 +93,7 @@ def _load_fonts(app: QApplication) -> None:
     families = set(QFontDatabase.families())
     loaded: list[str] = []
     for name in ("DejaVuSans.ttf", "DejaVuSans-Bold.ttf", "NotoSansDevanagari.ttf"):
-        path = os.path.join(app_root(), "assets", name)
+        path = os.path.join(resource_root(), "assets", name)
         if os.path.isfile(path):
             family = QFontDatabase.applicationFontFamilies(QFontDatabase.addApplicationFont(path))
             loaded.extend(family)
@@ -132,6 +132,29 @@ def selftest() -> int:
         path = os.path.join(app_paths.resource_root(), "assets", name)
         print("font   :", name, "OK" if os.path.isfile(path) else "MISSING")
         ok = ok and os.path.isfile(path)
+    plugin_roots = [app_paths.resource_root(), app_paths.app_root()]
+    if not getattr(sys, "frozen", False):
+        try:
+            import PySide6
+            plugin_roots.append(os.path.dirname(PySide6.__file__))
+        except Exception:
+            pass
+    plugin_found = ""
+    for root in plugin_roots:
+        for rel in (
+            ("PySide6", "plugins", "multimedia"),
+            ("PySide6", "Qt", "plugins", "multimedia"),
+            ("plugins", "multimedia"),
+            ("Qt", "plugins", "multimedia"),
+        ):
+            folder = os.path.join(root, *rel)
+            if os.path.isdir(folder):
+                plugin_found = folder
+                break
+        if plugin_found:
+            break
+    print("plugin :", plugin_found if plugin_found else "MISSING Qt multimedia plugin")
+    ok = ok and bool(plugin_found)
     for name in ("README.md", "RESEARCH_video_editor.md"):
         path = os.path.join(app_paths.resource_root(), name)
         print("doc    :", name, "OK" if os.path.isfile(path) else "MISSING")

@@ -20,7 +20,7 @@ def _font_family(devanagari: bool) -> str:
         return _family_cache[key]
     from PySide6.QtGui import QFontDatabase
 
-    assets = os.path.join(paths.app_root(), "assets")
+    assets = os.path.join(paths.resource_root(), "assets")
     names = ["NotoSansDevanagari.ttf"] if devanagari else ["DejaVuSans-Bold.ttf", "DejaVuSans.ttf"]
     for name in names:
         path = os.path.join(assets, name)

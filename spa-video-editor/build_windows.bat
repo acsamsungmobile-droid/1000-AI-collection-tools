@@ -46,11 +46,15 @@ set "APPDIR=dist\SpaPromoEditor"
 set "INTERNAL=%APPDIR%\_internal"
 set "PROBLEM="
 
+set "MULTIMEDIA="
+if exist "%INTERNAL%\PySide6\plugins\multimedia" set "MULTIMEDIA=1"
+if exist "%INTERNAL%\PySide6\Qt\plugins\multimedia" set "MULTIMEDIA=1"
+
 if not exist "%APPDIR%\SpaPromoEditor.exe" set "PROBLEM=program"
-if not exist "%INTERNAL%\ffmpeg\ffmpeg.exe" set "PROBLEM=ffmpeg"
-if not exist "%INTERNAL%\ffmpeg\ffprobe.exe" set "PROBLEM=ffmpeg"
-if not exist "%INTERNAL%\assets\NotoSansDevanagari.ttf" set "PROBLEM=assets"
-if not exist "%INTERNAL%\PySide6\Qt\plugins\multimedia" set "PROBLEM=multimedia"
+if not exist "%INTERNAL%\ffmpeg\ffmpeg.exe" if not exist "%APPDIR%\ffmpeg\ffmpeg.exe" set "PROBLEM=ffmpeg"
+if not exist "%INTERNAL%\ffmpeg\ffprobe.exe" if not exist "%APPDIR%\ffmpeg\ffprobe.exe" set "PROBLEM=ffmpeg"
+if not exist "%INTERNAL%\assets\NotoSansDevanagari.ttf" if not exist "%APPDIR%\assets\NotoSansDevanagari.ttf" set "PROBLEM=assets"
+if not defined MULTIMEDIA set "PROBLEM=multimedia"
 
 if not "%PROBLEM%"=="" (
   echo.

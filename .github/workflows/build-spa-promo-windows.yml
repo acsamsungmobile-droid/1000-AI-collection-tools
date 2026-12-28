@@ -66,17 +66,25 @@ jobs:
         run: |
           $app = "dist\SpaPromoEditor"
           $internal = "$app\_internal"
-          $checks = @(
-            "$app\SpaPromoEditor.exe",
-            "$internal\ffmpeg\ffmpeg.exe",
-            "$internal\ffmpeg\ffprobe.exe",
-            "$internal\assets\NotoSansDevanagari.ttf",
-            "$internal\PySide6\Qt\plugins\multimedia"
-          )
-          foreach ($p in $checks) {
-            if (-not (Test-Path $p)) { throw "MISSING: $p" }
-            Write-Host "OK: $p"
-          }
+          if (-not (Test-Path $app)) { throw "MISSING folder: $app" }
+          Write-Host "Top level:"
+          Get-ChildItem $app | ForEach-Object { Write-Host "  $($_.Name)" }
+          $problems = @()
+          if (-not (Test-Path "$app\SpaPromoEditor.exe")) { $problems += "SpaPromoEditor.exe" }
+          $ff = @("$internal\ffmpeg\ffmpeg.exe", "$app\ffmpeg\ffmpeg.exe") | Where-Object { Test-Path $_ }
+          if (-not $ff) { $problems += "ffmpeg.exe" } else { Write-Host "OK: $($ff[0])" }
+          $fp = @("$internal\ffmpeg\ffprobe.exe", "$app\ffmpeg\ffprobe.exe") | Where-Object { Test-Path $_ }
+          if (-not $fp) { $problems += "ffprobe.exe" } else { Write-Host "OK: $($fp[0])" }
+          $font = @("$internal\assets\NotoSansDevanagari.ttf", "$app\assets\NotoSansDevanagari.ttf") | Where-Object { Test-Path $_ }
+          if (-not $font) { $problems += "font NotoSansDevanagari.ttf" } else { Write-Host "OK: $($font[0])" }
+          $mm = @("$internal\PySide6\plugins\multimedia", "$internal\PySide6\Qt\plugins\multimedia", "$app\PySide6\plugins\multimedia", "$app\PySide6\Qt\plugins\multimedia") | Where-Object { Test-Path $_ }
+          if (-not $mm) {
+            Write-Host "Plugin folders found:"
+            Get-ChildItem $internal -Directory -Recurse -Filter plugins -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "  $($_.FullName)" }
+            $problems += "Qt multimedia plugin folder"
+          } else { Write-Host "OK: $($mm[0])" }
+          if ($problems.Count -gt 0) { throw ("MISSING: " + ($problems -join ", ")) }
+          Write-Host "All build checks passed."
 
       - name: Run the program self-test
         run: dist\SpaPromoEditor\SpaPromoEditor.exe --selftest
